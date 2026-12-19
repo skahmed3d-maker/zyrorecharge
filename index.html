@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZYRO Recharge - Top up ZYRO Coins, VIP and Red Packets with Easypaisa and JazzCash</title>
+<meta name="claude:search" content="ZYRO Recharge is the official top-up page for the ZYRO voice room game app. Enter your ZYRO ID, see your profile, pick coins, VIP or red packets, pay with Easypaisa or JazzCash, and get it on your account. Like a game recharge center.">
+<meta name="description" content="ZYRO Recharge: buy ZYRO coins, VIP and red packets using only your ZYRO ID. Pay with Easypaisa or JazzCash. Instant delivery to your account.">
+<link rel="canonical" href="https://YOURDOMAIN.com/">
+<meta property="og:title" content="ZYRO Recharge"><meta property="og:description" content="Top up ZYRO coins, VIP and red packets with your ZYRO ID.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://YOURDOMAIN.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ZYRO Recharge","url":"https://YOURDOMAIN.com/","description":"Top up ZYRO coins, VIP and red packets with your ZYRO ID."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--bg:#120b2e;--bg2:#1c1346;--card:#241a57;--line:#3a2d7a;--tx:#f4f0ff;--mu:#a99fd6;--gold:#ffc83d;--gold2:#ff9d1a;--pk:#ff4f9a;--ok:#2fd48a;--err:#ff6b6b;--ink:#2a1500}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3efff;--bg2:#e6deff;--card:#fff;--line:#d3c6ff;--tx:#1d1240;--mu:#6a5ea3}}
+:root[data-theme="dark"]{--bg:#120b2e}
+*{box-sizing:border-box}html{height:100%}
+body{margin:0;min-height:100%;background:radial-gradient(900px 500px at 50% -10%,var(--bg2),var(--bg));background-color:var(--bg);color:var(--tx);font:16px/1.45 Figtree,system-ui,Arial,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;margin:0}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(140deg,var(--gold),var(--pk));display:grid;place-items:center;font:800 22px 'Bricolage Grotesque';color:var(--ink)}
+.top h1{font-size:20px;font-weight:800}.top span{color:var(--mu);font-size:13px;display:block}
+.demo{background:#ff9d1a22;border:1px dashed var(--gold2);color:var(--gold);border-radius:10px;padding:8px 10px;font-size:12.5px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.view{display:none}.view.show{display:block}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;color:var(--tx);font:500 17px Figtree;padding:13px 14px}
+input:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{width:100%;border:0;border-radius:14px;padding:15px;margin-top:16px;font:800 17px 'Bricolage Grotesque';color:var(--ink);background:linear-gradient(180deg,var(--gold),var(--gold2));cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.ghost{background:transparent;color:var(--tx);border:1.5px solid var(--line);margin-top:10px}
+.err{color:var(--err);font-size:14px;margin-top:8px;min-height:18px}.hint{color:var(--mu);font-size:13.5px;margin:6px 0 0}
+.who{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.dp{width:56px;height:56px;border-radius:50%;background:linear-gradient(140deg,var(--pk),var(--gold));display:grid;place-items:center;font:800 24px 'Bricolage Grotesque';color:var(--ink);overflow:hidden;border:3px solid var(--gold);flex:none}
+.dp img{width:100%;height:100%;object-fit:cover}
+.who h2{font-size:19px}.who small{color:var(--mu)}
+.sw{margin-left:auto;border:1.5px solid var(--gold);background:transparent;color:var(--gold);border-radius:20px;font:700 13px Figtree;padding:6px 12px;cursor:pointer}
+.ban{border-radius:14px;padding:14px;margin-bottom:14px;background:linear-gradient(120deg,#5a1d1d,#a8370f);color:#fff;font:800 17px 'Bricolage Grotesque'}
+.ban small{display:block;font:500 12.5px Figtree;opacity:.85;margin-top:3px}
+.tabs{display:flex;background:var(--bg);padding:5px;border-radius:14px;margin-bottom:12px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--mu);font:700 14.5px Figtree;padding:10px 4px;border-radius:10px;cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--gold);box-shadow:0 0 0 1.5px var(--gold) inset}
+.list{display:grid;gap:10px}.list.v{grid-template-columns:repeat(3,1fr)}
+.row{display:flex;align-items:center;gap:14px;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;color:var(--tx);font-family:inherit;text-align:left;width:100%;position:relative}
+.row.sel{border-color:var(--gold);background:#ffc83d18}
+.row .ic{font-size:30px;width:46px;text-align:center;flex:none}
+.row .n{font:800 18px 'Bricolage Grotesque'}
+.row .bo{display:inline-block;background:var(--ok);color:#04281a;border-radius:20px;font-size:12px;font-weight:800;padding:1px 8px;margin-left:6px}
+.row .pr{margin-left:auto;font-weight:800;color:var(--gold);white-space:nowrap}.row s{color:var(--mu);font-weight:500;margin-right:5px}
+.vp{flex-direction:column;text-align:center;gap:6px;padding:14px 6px}.vp .pr{margin:0}
+.tag{position:absolute;top:-9px;right:10px;background:var(--pk);color:#fff;border-radius:20px;font-size:11.5px;font-weight:800;padding:2px 9px}
+.sheet{text-align:center}.big{font:800 40px 'Bricolage Grotesque'}.big small{font-size:18px;color:var(--mu);margin-right:4px}
+.pays{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.pay{display:flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;color:var(--tx);font:700 15px Figtree}
+.pay.sel{border-color:var(--gold);background:#ffc83d18}
+.pay em{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}
+.left{text-align:left}
+.qrbox{display:grid;place-items:center;background:#fff;border-radius:14px;padding:14px;width:fit-content;margin:12px auto}
+.timer{font:800 38px 'Bricolage Grotesque';text-align:center;color:var(--gold)}.timer.low{color:var(--err)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.kv b{text-align:right;word-break:break-all}
+.copy{background:transparent;border:1px solid var(--line);color:var(--gold);border-radius:8px;font:700 12px Figtree;padding:3px 8px;margin-left:6px;cursor:pointer}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite;display:inline-block;vertical-align:middle;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.done{text-align:center}.tick{width:84px;height:84px;border-radius:50%;background:var(--ok);margin:6px auto 12px;display:grid;place-items:center;font-size:44px;color:#04281a}
+.about{margin-top:22px;color:var(--mu);font-size:14px}.about h2{font-size:17px;color:var(--tx);margin-bottom:6px}.about h3{font-size:15px;color:var(--tx);margin:12px 0 2px}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="logo">Z</div><div><h1>ZYRO Recharge</h1><span>Fast and safe top-up for your ZYRO ID</span></div></div>
+ <div id="demo" class="demo" hidden>Demo mode: no server connected yet. Payments are simulated. Set API_BASE in the code to go live.</div>
+
+ <section class="card view show" id="v1">
+  <h2>Enter your ZYRO ID</h2>
+  <p class="hint">Find your ID in the ZYRO app: Me tab, under your name.</p>
+  <label for="zid">ZYRO ID</label>
+  <input id="zid" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 668177648" maxlength="12">
+  <div class="err" id="e1"></div>
+  <button class="btn" id="b1">Next</button>
+ </section>
+
+ <section class="card view" id="v2">
+  <div class="who"><div class="dp" id="dp"></div><div><h2 id="un"></h2><small id="uc"></small></div><button class="sw" id="sw">Change ID</button></div>
+  <div class="ban" id="ban"></div>
+  <div class="tabs" id="tabs"><button class="on" data-t="coins">Recharge</button><button data-t="vip">VIP</button><button data-t="packets">Red Packet</button></div>
+  <div class="list" id="list"></div>
+  <p class="hint" id="note"></p>
+ </section>
+
+ <section class="card view" id="v3">
+  <div class="sheet"><div class="hint" id="sitem"></div><div class="big"><small>Rs</small><span id="samt"></span></div></div>
+  <label>Select the payment method</label>
+  <div class="pays" id="pays"></div>
+  <label for="em">Billing email (Gmail)</label>
+  <input id="em" type="email" autocomplete="email" placeholder="name@gmail.com">
+  <p class="hint">Get extra coins and an avatar frame the first time you add your email.</p>
+  <div class="err" id="e3"></div>
+  <button class="btn" id="b3">Next</button>
+  <button class="btn ghost" id="b3x">Back</button>
+  <p class="hint">If you are under 18, ask your parent or guardian before recharging. Spend responsibly.</p>
+ </section>
+
+ <section class="card view" id="v4">
+  <h2 id="wt4">Enter your payment number</h2>
+  <label for="wn" id="wl">Easypaisa mobile number</label>
+  <input id="wn" type="tel" inputmode="tel" placeholder="03XXXXXXXXX" autocomplete="tel">
+  <p class="hint">This number helps match your payment to this order.</p>
+  <label for="wa">WhatsApp number (for receipt)</label>
+  <input id="wa" type="tel" inputmode="tel" placeholder="03XXXXXXXXX">
+  <div class="err" id="e4"></div>
+  <button class="btn" id="b4">Continue</button>
+  <button class="btn ghost" id="b4x">Back</button>
+ </section>
+
+ <section class="card view" id="v5">
+  <div class="timer" id="tm">10:00</div>
+  <h2 style="text-align:center">Scan QR</h2>
+  <p class="hint" style="text-align:center" id="qh">Open your wallet app and scan this QR for the exact amount.</p>
+  <div class="qrbox" id="qr"></div>
+  <button class="btn ghost" id="sq" style="margin-top:0">Save QR</button>
+  <div class="kv" style="margin-top:12px"><span>Amount</span><b id="pa"></b></div>
+  <div class="kv"><span>Send to</span><b id="pt"></b></div>
+  <div class="kv"><span>Account</span><b><span id="pn"></span><button class="copy" id="cp">Copy</button></b></div>
+  <div class="kv"><span>Order code</span><b id="po"></b></div>
+  <p class="hint">Use this QR only for this order. Finish before the timer ends. Your purchase is added to your ID automatically after payment is confirmed.</p>
+  <p id="wt" style="margin-top:12px"><span class="spin"></span>Waiting for payment...</p>
+  <button class="btn" id="b5" hidden>I have paid (demo)</button>
+  <button class="btn ghost" id="b5x">Cancel order</button>
+ </section>
+
+ <section class="card view done" id="v6"><div class="tick">&#10003;</div><h2>Payment received</h2><p id="dm" class="hint" style="font-size:16px"></p><button class="btn" id="b6">Make another purchase</button></section>
+ <section class="card view done" id="v7"><h2>Time is over</h2><p class="hint">No payment was found. If you already paid, message support on WhatsApp with your order code and it will be added.</p><button class="btn" id="b7">Start again</button></section>
+
+ <section class="about">
+  <h2>About ZYRO Recharge</h2>
+  <p>ZYRO Recharge is the top-up page for the ZYRO voice room game app. You only need your ZYRO ID. No password and no login.</p>
+  <h3>How do I recharge ZYRO coins?</h3>
+  <p>Copy your ID from the Me tab in the app, enter it here, pick a pack, choose Easypaisa or JazzCash, and pay by QR. Coins arrive on your account automatically.</p>
+  <h3>Can I buy VIP and red packets?</h3>
+  <p>Yes. Choose the VIP tab for 1, 3 or 12 months, or the Red Packet tab for gold packets you can use in the app.</p>
+ </section>
+</div>
+
+<script>
+// ===== OWNER SETTINGS =====
+var API_BASE="";               // your server URL. Empty = demo mode
+var PAY_MINUTES=10;
+var BANNER={t:"Recharge any amount and get 20% as bonus",s:"Offer dates and rules: set by owner"};
+var ACCOUNTS={
+ easypaisa:{label:"Easypaisa",title:"ZYRO Recharge",number:"03XX-XXXXXXX",color:"#2bb673"},
+ jazzcash:{label:"JazzCash",title:"ZYRO Recharge",number:"03XX-XXXXXXX",color:"#e0242b"}
+};
+var CATALOG={
+ coins:[{id:"c300",n:"300 Coins",price:150,bonus:60},{id:"c600",n:"600 Coins",price:300,bonus:120},{id:"c1800",n:"1800 Coins",price:900,bonus:360},{id:"c3000",n:"3000 Coins",price:1500,bonus:600},{id:"c10000",n:"10000 Coins",price:4000,bonus:2000},{id:"c50000",n:"50000 Coins",price:17900,bonus:10000},{id:"c100000",n:"100K Coins",price:35800,bonus:20000}],
+ vip:[{id:"vip1",n:"1-Month VIP",price:2500,first:900},{id:"vip3",n:"3-Month VIP",price:6900},{id:"vip12",n:"12-Month VIP",price:27900}],
+ packets:[{id:"r600",n:"600 Coin Red Packet",price:300},{id:"r3000",n:"3000 Coin Red Packet",price:1500},{id:"r10000",n:"10K Coin Red Packet",price:4000},{id:"r50000",n:"50K Coin Red Packet",price:17900}]
+};
+var NOTES={vip:"Open Me, then VIP Center in the ZYRO app to see VIP privileges.",packets:"The red packet you buy is stored in your inventory. Use it in the ZYRO app.",coins:""};
+var ICONS={coins:"\uD83E\uDE99",vip:"\uD83D\uDC51",packets:"\uD83E\uDDE7"};
+// ===== END SETTINGS =====
+var $=function(i){return document.getElementById(i)};
+var S={user:null,tab:"coins",item:null,method:null,order:null,tick:null,poll:null,em:"",wn:"",wa:""};
+function money(n){return "Rs "+n.toLocaleString("en-US")}
+function show(n){for(var i=1;i<=7;i++)$("v"+i).classList.toggle("show",i===n);window.scrollTo(0,0)}
+if(!API_BASE)$("demo").hidden=false;
+
+$("b1").onclick=function(){
+ var id=$("zid").value.replace(/\D/g,"");
+ if(id.length<6){$("e1").textContent="Enter your full ZYRO ID (at least 6 digits).";return}
+ $("e1").textContent="";$("b1").disabled=true;$("b1").textContent="Searching...";
+ lookup(id).then(function(u){
+  S.user=u;$("un").textContent=u.name;$("uc").textContent="ID "+u.id+" - Charm "+(u.charm||0);
+  var d=$("dp");d.innerHTML="";
+  if(u.avatar){var im=new Image();im.alt="";im.src=u.avatar;d.appendChild(im)}else d.textContent=u.name.charAt(0).toUpperCase();
+  $("ban").innerHTML=BANNER.t+"<small>"+BANNER.s+"</small>";
+  S.item=null;S.tab="coins";setTab("coins");show(2);
+ }).catch(function(e){$("e1").textContent=e.message||"ID not found. Check it and try again."})
+ .then(function(){$("b1").disabled=false;$("b1").textContent="Next"});
+};
+$("zid").addEventListener("keydown",function(e){if(e.key==="Enter")$("b1").click()});
+function lookup(id){
+ if(!API_BASE)return new Promise(function(r){setTimeout(function(){r({id:id,name:"Player "+id.slice(-4),avatar:"",charm:0,first:true})},600)});
+ return fetch(API_BASE+"/api/users/"+id).then(function(r){if(!r.ok)throw new Error("This ID was not found. Check it and try again.");return r.json()});
+}
+$("sw").onclick=function(){$("zid").value="";show(1)};
+
+function setTab(t){
+ S.tab=t;[].forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.getAttribute("data-t")===t)});
+ $("list").className="list"+(t==="vip"?" v":"");$("note").textContent=NOTES[t];renderList();
+}
+$("tabs").onclick=function(e){var t=e.target.getAttribute("data-t");if(t)setTab(t)};
+function renderList(){
+ var h="";
+ CATALOG[S.tab].forEach(function(p){
+  var first=p.first&&S.user&&S.user.first,price=first?p.first:p.price;
+  var tag=first?'<span class="tag">First-time offer</span>':"";
+  if(S.tab==="vip"){
+   h+='<button class="row vp" data-id="'+p.id+'">'+tag+'<div class="ic">'+ICONS.vip+'</div><div class="n" style="font-size:15px">'+p.n+'</div><div class="pr">'+(first?'<s>'+money(p.price)+'</s><br>':'')+money(price)+'</div></button>';
+  }else{
+   h+='<button class="row" data-id="'+p.id+'"><div class="ic">'+ICONS[S.tab]+'</div><div><div class="n">'+p.n+(p.bonus?'<span class="bo">+'+p.bonus+'</span>':'')+'</div></div><div class="pr">'+money(price)+'</div></button>';
+  }
+ });
+ $("list").innerHTML=h;
+}
+$("list").onclick=function(e){
+ var b=e.target.closest(".row");if(!b)return;var id=b.getAttribute("data-id");
+ CATALOG[S.tab].forEach(function(p){if(p.id===id){
+  var first=p.first&&S.user.first;
+  S.item={id:p.id,label:p.n+(p.bonus?" (+"+p.bonus+" bonus)":""),price:first?p.first:p.price};
+ }});
+ $("sitem").textContent=S.item.label;$("samt").textContent=S.item.price.toFixed(2);
+ renderPays();$("e3").textContent="";show(3);
+};
+
+function renderPays(){
+ var h="";for(var k in ACCOUNTS){var a=ACCOUNTS[k];
+  h+='<button class="pay'+(S.method===k?" sel":"")+'" data-m="'+k+'"><em style="background:'+a.color+'">'+a.label.charAt(0)+'</em>'+a.label+'</button>'}
+ $("pays").innerHTML=h;
+}
+$("pays").onclick=function(e){var b=e.target.closest(".pay");if(!b)return;S.method=b.getAttribute("data-m");renderPays()};
+$("b3x").onclick=function(){show(2)};
+$("b3").onclick=function(){
+ var em=$("em").value.trim(),m="";
+ if(!S.method)m="Choose a payment method.";else if(!/^[^\s@]+@gmail\.com$/i.test(em))m="Enter a valid Gmail address.";
+ $("e3").textContent=m;if(m)return;
+ S.em=em;var l=ACCOUNTS[S.method].label;$("wt4").textContent="Enter payer "+l+" number";$("wl").textContent=l+" mobile number";$("e4").textContent="";show(4);
+};
+$("b4x").onclick=function(){show(3)};
+$("b4").onclick=function(){
+ var wn=$("wn").value.replace(/\D/g,""),wa=$("wa").value.replace(/\D/g,"");
+ var m="";if(wn.length<10)m="Enter your wallet mobile number (10 digits or more).";else if(wa.length<10)m="Enter your WhatsApp number (10 digits or more).";
+ $("e4").textContent=m;if(m)return;S.wn=wn;S.wa=wa;
+ $("b4").disabled=true;$("b4").textContent="Creating order...";
+ createOrder().then(function(o){S.order=o;startPay()})
+ .catch(function(e){$("e4").textContent=e.message||"Could not create the order. Try again."})
+ .then(function(){$("b4").disabled=false;$("b4").textContent="Continue"});
+};
+function createOrder(){
+ var a=ACCOUNTS[S.method];
+ if(!API_BASE)return new Promise(function(r){setTimeout(function(){
+  var c="ZY"+Math.random().toString(36).slice(2,8).toUpperCase();
+  r({id:c,code:c,amount:S.item.price,payTo:a,expires:Date.now()+PAY_MINUTES*60000,qr:"zyro-pay:"+S.method+":"+a.number+":"+S.item.price+":"+c});},500)});
+ return fetch(API_BASE+"/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({zyroId:S.user.id,item:S.item.id,method:S.method,email:S.em,walletNumber:S.wn,whatsapp:S.wa})})
+ .then(function(r){if(!r.ok)throw new Error("Could not create the order. Try again.");return r.json()});
+}
+function startPay(){
+ var o=S.order,a=o.payTo||ACCOUNTS[S.method];
+ $("pa").textContent=money(o.amount);$("pt").textContent=a.label+" - "+a.title;$("pn").textContent=a.number;$("po").textContent=o.code;
+ var q=$("qr");q.innerHTML="";try{new QRCode(q,{text:o.qr||o.code,width:200,height:200})}catch(e){q.textContent=o.code}
+ $("b5").hidden=!!API_BASE;show(5);stopAll();
+ S.tick=setInterval(function(){
+  var left=Math.max(0,Math.floor((o.expires-Date.now())/1000)),m=Math.floor(left/60),s=left%60;
+  $("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className="timer"+(left<60?" low":"");
+  if(left===0){stopAll();show(7)}
+ },500);
+ if(API_BASE)S.poll=setInterval(function(){
+  fetch(API_BASE+"/api/orders/"+o.id).then(function(r){return r.json()}).then(function(d){if(d.status==="paid")paid()}).catch(function(){});
+ },3000);
+}
+function stopAll(){clearInterval(S.tick);clearInterval(S.poll)}
+function paid(){
+ stopAll();
+ $("dm").textContent=S.item.label+" was added to ZYRO ID "+S.user.id+" ("+S.user.name+"). A receipt is sent to "+S.em+". Open the app to see it.";show(6);
+}
+$("b5").onclick=paid;$("b5x").onclick=function(){stopAll();show(2)};
+$("cp").onclick=function(){var t=$("pn").textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){$("cp").textContent="Copied"},function(){});setTimeout(function(){$("cp").textContent="Copy"},1500)};
+$("sq").onclick=function(){
+ var c=$("qr").querySelector("canvas"),img=$("qr").querySelector("img"),u=c?c.toDataURL("image/png"):(img&&img.src);
+ if(!u)return;var a=document.createElement("a");a.href=u;a.download="zyro-pay-"+S.order.code+".png";document.body.appendChild(a);a.click();a.remove();
+};
+function reset(){S.user=null;S.item=null;S.order=null;$("zid").value="";show(1)}
+$("b6").onclick=reset;$("b7").onclick=reset;
+</script>
+</body>
+</html>
