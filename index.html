@@ -16,7 +16,6 @@
 <style>
 :root{--bg:#120b2e;--bg2:#1c1346;--card:#241a57;--line:#3a2d7a;--tx:#f4f0ff;--mu:#a99fd6;--gold:#ffc83d;--gold2:#ff9d1a;--pk:#ff4f9a;--ok:#2fd48a;--err:#ff6b6b;--ink:#2a1500}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3efff;--bg2:#e6deff;--card:#fff;--line:#d3c6ff;--tx:#1d1240;--mu:#6a5ea3}}
-@media (prefers-color-scheme:light){.row .pr,.tabs button.on,.sw,.copy,.timer,.demo,.tag+*{color:#9a5200}.sw{border-color:#9a5200}.row.sel,.pay.sel{background:#fff0d2}.tabs button.on{box-shadow:0 0 0 1.5px #9a5200 inset}.row.sel,.pay.sel{border-color:#c77700}}
 :root[data-theme="dark"]{--bg:#120b2e}
 *{box-sizing:border-box}html{height:100%}
 body{margin:0;min-height:100%;background:radial-gradient(900px 500px at 50% -10%,var(--bg2),var(--bg));background-color:var(--bg);color:var(--tx);font:16px/1.45 Figtree,system-ui,Arial,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -68,6 +67,7 @@ input:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2p
 .done{text-align:center}.tick{width:84px;height:84px;border-radius:50%;background:var(--ok);margin:6px auto 12px;display:grid;place-items:center;font-size:44px;color:#04281a}
 .about{margin-top:22px;color:var(--mu);font-size:14px}.about h2{font-size:17px;color:var(--tx);margin-bottom:6px}.about h3{font-size:15px;color:var(--tx);margin:12px 0 2px}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+@media (prefers-color-scheme:light){.row .pr,.tabs button.on,.sw,.copy,.timer,.demo,.kv .copy{color:#9a5200}.sw{border-color:#9a5200}.row.sel,.pay.sel{background:#fff0d2}.tabs button.on{box-shadow:0 0 0 1.5px #9a5200 inset}.row.sel,.pay.sel{border-color:#c77700}}
 </style>
 </head>
 <body>
@@ -128,7 +128,7 @@ input:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2p
   <div class="kv"><span>Send to</span><b id="pt"></b></div>
   <div class="kv"><span>Account</span><b><span id="pn"></span><button class="copy" id="cp">Copy</button></b></div>
   <div class="kv"><span>Order code</span><b id="po"></b></div>
-  <p class="hint">Use this QR only for this order. Finish before the timer ends. Your purchase is added to your ID automatically after payment is confirmed.</p>
+  <p class="hint" id="hp"></p>
   <p id="wt" style="margin-top:12px"><span class="spin"></span>Waiting for payment...</p>
   <button class="btn" id="b5">I have paid</button>
   <button class="btn ghost" id="b5x">Cancel order</button>
@@ -149,13 +149,15 @@ input:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2p
 
 <script>
 // ===== OWNER SETTINGS =====
-var API_BASE="";               // your server URL. Empty = demo mode
+var API_BASE="https://asia-south1-gen-lang-client-0095983112.cloudfunctions.net/api"; // payment server. If it is not reachable the site falls back to manual orders
 var PAY_MINUTES=30;
 var BANNER={t:"Recharge any amount and get 20% as bonus",s:"Offer dates and rules: set by owner"};
 var ACCOUNTS={
  easypaisa:{label:"Easypaisa",title:"Sajeel Ahmed",number:"03232201684",color:"#2bb673"}
 };
 var OWNER={wa:"923232201684",qrImage:""}; // qrImage: optional link/data of your Easypaisa QR picture
+// sid = item id the payment server expects. CONFIRM these with the server catalog (functions/index.js).
+var SIDS={c300:"coins_300",c600:"coins_600",c1800:"coins_1800",c3000:"coins_3000",c10000:"coins_10000",c50000:"coins_50000",c100000:"coins_100000",vip1:"vip_1m",vip3:"vip_3m",vip12:"vip_12m",r600:"packet_600",r3000:"packet_3000",r10000:"packet_10000",r50000:"packet_50000"};
 var CATALOG={
  coins:[{id:"c300",n:"300 Coins",price:150,bonus:60},{id:"c600",n:"600 Coins",price:300,bonus:120},{id:"c1800",n:"1800 Coins",price:900,bonus:360},{id:"c3000",n:"3000 Coins",price:1500,bonus:600},{id:"c10000",n:"10000 Coins",price:4000,bonus:2000},{id:"c50000",n:"50000 Coins",price:17900,bonus:10000},{id:"c100000",n:"100K Coins",price:35800,bonus:20000}],
  vip:[{id:"vip1",n:"1-Month VIP",price:2500,first:900},{id:"vip3",n:"3-Month VIP",price:6900},{id:"vip12",n:"12-Month VIP",price:27900}],
@@ -184,7 +186,7 @@ $("b1").onclick=function(){
  .then(function(){$("b1").disabled=false;$("b1").textContent="Next"});
 };
 $("zid").addEventListener("keydown",function(e){if(e.key==="Enter")$("b1").click()});
-var FIREBASE={project:"gen-lang-client-0463186646",db:"ai-studio-android-e1d0fb2a-17d3-4c3e-a0d4-a50f7c8b9c2c"};
+var FIREBASE={project:"gen-lang-client-0095983112",db:"ai-studio-android-zyro-c015c512-e696-4698-9642-229f0278e18a"};
 function lookup(id){
  if(FIREBASE){
   var url="https://firestore.googleapis.com/v1/projects/"+FIREBASE.project+"/databases/"+FIREBASE.db+"/documents:runQuery";
@@ -256,26 +258,32 @@ $("b4").onclick=function(){
  .catch(function(e){$("e4").textContent=e.message||"Could not create the order. Try again."})
  .then(function(){$("b4").disabled=false;$("b4").textContent="Continue"});
 };
-function createOrder(){
+function manualOrder(){
  var a=ACCOUNTS[S.method];
- if(!API_BASE)return new Promise(function(r){setTimeout(function(){
+ return new Promise(function(r){setTimeout(function(){
   var c="ZY"+Math.random().toString(36).slice(2,8).toUpperCase();
-  r({id:c,code:c,amount:S.item.price,payTo:a,expires:Date.now()+PAY_MINUTES*60000,qr:"zyro-pay:"+S.method+":"+a.number+":"+S.item.price+":"+c});},500)});
- return fetch(API_BASE+"/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({zyroId:S.user.id,uid:S.user.uid,item:S.item.id,method:S.method,email:S.em,walletNumber:S.wn,whatsapp:S.wa})})
- .then(function(r){if(!r.ok)throw new Error("Could not create the order. Try again.");return r.json()});
+  r({id:c,code:c,amount:S.item.price,payTo:a,expires:Date.now()+PAY_MINUTES*60000,server:false});},400)});
+}
+function createOrder(){
+ if(!API_BASE)return manualOrder();
+ var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort()},12000);
+ return fetch(API_BASE+"/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl?ctl.signal:undefined,
+  body:JSON.stringify({zyroId:S.user.id,uid:S.user.uid,item:SIDS[S.item.id]||S.item.id,method:S.method,email:S.em,walletNumber:S.wn,whatsapp:S.wa})})
+ .then(function(r){clearTimeout(t);if(!r.ok)throw new Error("server "+r.status);return r.json()})
+ .then(function(o){o.server=true;if(!o.code)o.code=o.id;return o})
+ .catch(function(e){clearTimeout(t);if(window.console)console.warn("Payment server not used, manual order:",e&&e.message);return manualOrder()});
 }
 function startPay(){
  var o=S.order,a=o.payTo||ACCOUNTS[S.method];
  $("pa").textContent=money(o.amount);$("pt").textContent=a.label+" - "+a.title;$("pn").textContent=a.number;$("po").textContent=o.code;
  var q=$("qr");q.innerHTML="";if(OWNER.qrImage){var im=new Image();im.alt="Easypaisa QR";im.src=OWNER.qrImage;im.style.maxWidth="220px";q.appendChild(im)}q.hidden=!OWNER.qrImage;$("sq").hidden=!OWNER.qrImage;
- $("b5").hidden=false;show(5);stopAll();
+ $("b5").hidden=false;$("hp").textContent=o.server?"Finish before the timer ends. Your purchase is added to your ID automatically as soon as the payment is confirmed. If it takes long, tap I have paid to tell us on WhatsApp.":"Finish before the timer ends. After paying tap I have paid. We check the payment and add your purchase to your ID soon.";$("wt").hidden=!o.server;show(5);stopAll();
  S.tick=setInterval(function(){
   var left=Math.max(0,Math.floor((o.expires-Date.now())/1000)),m=Math.floor(left/60),s=left%60;
   $("tm").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;$("tm").className="timer"+(left<60?" low":"");
   if(left===0){stopAll();show(7)}
  },500);
- if(API_BASE)S.poll=setInterval(function(){
+ if(o.server)S.poll=setInterval(function(){
   fetch(API_BASE+"/api/orders/"+o.id).then(function(r){return r.json()}).then(function(d){if(d.status==="paid")paid()}).catch(function(){});
  },3000);
 }
