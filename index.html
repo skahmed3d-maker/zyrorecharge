@@ -155,7 +155,7 @@ var BANNER={t:"Recharge any amount and get 20% as bonus",s:"Offer dates and rule
 var ACCOUNTS={
  easypaisa:{label:"Easypaisa",title:"Sajeel Ahmed",number:"03232201684",color:"#2bb673"}
 };
-var OWNER={wa:"923232201684",qrImage:""}; // qrImage: optional link/data of your Easypaisa QR picture
+var OWNER={wa:"923232201684",qrImage:"qr"}; // upload your Easypaisa QR picture to the repo named qr.png or qr.jpg (any one) // qrImage: optional link/data of your Easypaisa QR picture
 // sid = item id the payment server expects. CONFIRM these with the server catalog (functions/index.js).
 var SIDS={c300:"coins_300",c600:"coins_600",c1800:"coins_1800",c3000:"coins_3000",c10000:"coins_10000",c50000:"coins_50000",c100000:"coins_100000",vip1:"vip_1m",vip3:"vip_3m",vip12:"vip_12m",r600:"packet_600",r3000:"packet_3000",r10000:"packet_10000",r50000:"packet_50000"};
 var CATALOG={
@@ -276,7 +276,12 @@ function createOrder(){
 function startPay(){
  var o=S.order,a=o.payTo||ACCOUNTS[S.method];
  $("pa").textContent=money(o.amount);$("pt").textContent=a.label+" - "+a.title;$("pn").textContent=a.number;$("po").textContent=o.code;
- var q=$("qr");q.innerHTML="";if(OWNER.qrImage){var im=new Image();im.alt="Easypaisa QR";im.src=OWNER.qrImage;im.style.maxWidth="220px";q.appendChild(im)}q.hidden=!OWNER.qrImage;$("sq").hidden=!OWNER.qrImage;
+ var q=$("qr");q.innerHTML="";q.hidden=true;$("sq").hidden=true;
+ if(OWNER.qrImage){var names=[OWNER.qrImage+".png",OWNER.qrImage+".jpg",OWNER.qrImage+".jpeg"],k=0,im=new Image();
+  im.alt="Easypaisa QR";im.style.maxWidth="240px";im.style.width="100%";
+  im.onload=function(){q.hidden=false;$("sq").hidden=false};
+  im.onerror=function(){k++;if(k<names.length)im.src=names[k]};
+  q.appendChild(im);im.src=names[0];}
  $("b5").hidden=false;$("hp").textContent=o.server?"Finish before the timer ends. Your purchase is added to your ID automatically as soon as the payment is confirmed. If it takes long, tap I have paid to tell us on WhatsApp.":"Finish before the timer ends. After paying tap I have paid. We check the payment and add your purchase to your ID soon.";$("wt").hidden=!o.server;show(5);stopAll();
  S.tick=setInterval(function(){
   var left=Math.max(0,Math.floor((o.expires-Date.now())/1000)),m=Math.floor(left/60),s=left%60;
