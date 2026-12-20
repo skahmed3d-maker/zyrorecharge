@@ -121,15 +121,16 @@ input:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:2p
  <section class="card view" id="v5">
   <div class="timer" id="tm">10:00</div>
   <h2 style="text-align:center">Send your payment</h2>
-  <p class="hint" style="text-align:center" id="qh">Scan this QR with Easypaisa, JazzCash or any bank app and send the exact amount. On the same phone: tap Save QR, then choose scan from gallery in your app. Then tap I have paid.</p>
+  <p class="hint" style="text-align:center" id="qh">Scan this QR, or send the exact amount to the Easypaisa number below, using Easypaisa, JazzCash or any bank app. Then tap I have paid.</p>
   <div class="qrbox" id="qr"></div>
   <button class="btn ghost" id="sq" style="margin-top:0" hidden>Save QR</button>
   <div class="kv" style="margin-top:12px"><span>Amount</span><b id="pa"></b></div>
   <div class="kv"><span>Send to</span><b id="pt"></b></div>
-  <span id="pn" hidden></span><button class="copy" id="cp" hidden>Copy</button>
-  <p class="err" id="qf" hidden>The QR could not load. Message us on WhatsApp and we will send the payment details.</p>
+  <div class="kv"><span>Account</span><b><span id="pn"></span><button class="copy" id="cp">Copy</button></b></div>
+  <p class="err" id="qf" hidden>The QR could not load. Please use the Easypaisa number above.</p>
   <div class="kv"><span>Order code</span><b id="po"></b></div>
   <p class="hint" id="hp"></p>
+  <p class="hint">Need help? <a href="https://wa.me/923232201684" target="_blank" rel="noopener" style="color:inherit;font-weight:700">Message us on WhatsApp</a></p>
   <p id="wt" style="margin-top:12px"><span class="spin"></span>Waiting for payment...</p>
   <button class="btn" id="b5">I have paid</button>
   <button class="btn ghost" id="b5x">Cancel order</button>
@@ -154,7 +155,7 @@ var API_BASE="https://asia-south1-gen-lang-client-0095983112.cloudfunctions.net/
 var PAY_MINUTES=30;
 var BANNER={t:"Recharge any amount and get 20% as bonus",s:"Offer dates and rules: set by owner"};
 var ACCOUNTS={
- easypaisa:{label:"Easypaisa",title:"Sajeel Ahmed",number:"",color:"#2bb673"}
+ easypaisa:{label:"Easypaisa",title:"Sajeel Ahmed",number:"03232201684",color:"#2bb673"}
 };
 var OWNER={wa:"923232201684",qrImage:"qr"}; // upload your Easypaisa QR picture to the repo named qr.png or qr.jpg (any one) // qrImage: optional link/data of your Easypaisa QR picture
 // sid = item id the payment server expects. CONFIRM these with the server catalog (functions/index.js).
